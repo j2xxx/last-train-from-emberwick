@@ -53,8 +53,9 @@ departure board changes to NOW BOARDING when you win.
    Torn Ticket).
 2. `2-trunk.jpg` — the trunk opened with the key; the Ticket Punch joins
    your inventory.
-3. `3-conductor.jpg` — the ticket punched whole and selected, ready to show
-   to Bram.
+3. `3-conductor.jpg` — the punch used on the ticket, played live: the Ticket
+   Punch on the Torn Ticket, the Punched Ticket in the inventory, and Bram's
+   reaction — "A whole ticket, is it? Let me see it, then."
 4. `4-ending.jpg` — the ending: the last train arrives, doors open, golden
    light on the platform.
 
