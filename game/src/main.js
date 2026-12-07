@@ -131,6 +131,10 @@ function renderInventory() {
     d.innerHTML = `<span class="slot-name">&nbsp;</span>`;
     slots.appendChild(d);
   }
+  // selected-item line: names what you are holding and what to do with it
+  $('selLine').textContent = state.selected
+    ? `${ITEMS[state.selected].name} — click something to use it`
+    : 'Click an item to pick it up.';
 }
 function selectItem(id) {
   state.selected = id;
@@ -229,6 +233,8 @@ function onSlotUse(itemId) {
 function winGame() {
   state.won = true;
   state.selected = null;
+  // puzzle done: only the whole ticket is left to show — the key and punch are put away
+  state.inventory = ['punched'];
   renderInventory();
   refreshObjective();
   $('boardText').textContent = 'NOW BOARDING · PLATFORM 1 · 23:47';
@@ -315,7 +321,7 @@ if (SHOT === 'trunk') {
 } else if (SHOT === 'end') {
   state.trunkOpen = true; state.hasPunch = true; state.ticketPunched = true; state.won = true;
   state.talkedToBram = true; state.readBooth = true;
-  state.inventory = ['key', 'punched', 'punch'];
+  state.inventory = ['punched'];
   $('trunkGlow').hidden = false;
   markDone('hs-trunk'); markDone('hs-conductor');
   $('boardText').textContent = 'NOW BOARDING · PLATFORM 1 · 23:47';
