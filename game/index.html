@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Train from Emberwick</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header class="topbar">
+    <div class="title">The Last Train from Emberwick</div>
+    <div class="objective" id="objective">Objective: find a way to make your ticket whole.</div>
+    <div class="topbtns">
+      <button id="soundBtn" class="tbtn" title="Sound on/off" aria-label="Toggle sound">&#128266;</button>
+      <button id="helpBtn" class="tbtn" title="How to play" aria-label="How to play">?</button>
+      <button id="restartBtn" class="tbtn" title="Restart the game" aria-label="Restart">&#8635;</button>
+    </div>
+  </header>
+
+  <main class="scene" id="scene">
+    <img class="scene-img" src="./assets/station-dusk.jpg" alt="Emberwick station platform at dusk: a ticket booth, a conductor with a lantern, an old trunk and a departure board">
+    <div class="board" id="board"><span id="boardText">23:47 &middot; THE LAST TRAIN &middot; ON TIME</span></div>
+    <div class="trunk-glow" id="trunkGlow" hidden></div>
+
+    <button class="hotspot" id="hs-booth" style="left:17%; top:47%" aria-label="Ticket booth">
+      <span class="ring"></span><span class="hs-label">Ticket Booth</span>
+    </button>
+    <button class="hotspot" id="hs-conductor" style="left:40%; top:60%" aria-label="Conductor Bram">
+      <span class="ring"></span><span class="hs-label">Conductor Bram</span>
+    </button>
+    <button class="hotspot" id="hs-trunk" style="left:55%; top:72%" aria-label="Old trunk">
+      <span class="ring"></span><span class="hs-label">Old Trunk</span>
+    </button>
+
+    <div class="win-overlay" id="winOverlay" hidden>
+      <img src="./assets/station-train-arrived.jpg" alt="The last train arrives at Emberwick station, doors open, golden light spilling onto the platform">
+      <div class="win-text">
+        <h2>ALL ABOARD!</h2>
+        <p>Bram tips his cap as the last train sighs to a stop. The doors stand open, warm light spilling onto the platform, and Emberwick — for once — feels like the beginning of somewhere, not the end of it.</p>
+        <p class="win-sub">You made your ticket whole. You caught the last train.</p>
+        <button id="againBtn">Ride again</button>
+      </div>
+    </div>
+
+    <div class="help-overlay" id="helpOverlay" hidden>
+      <div class="help-card">
+        <h2>How to play</h2>
+        <p><b>Click</b> the glowing hotspots to explore the station and talk to people.</p>
+        <p><b>Click an item</b> in your inventory to pick it up, then click something in the scene to use it on it. Keys <b>1&ndash;3</b> pick items, <b>Esc</b> puts an item away.</p>
+        <p>Your ticket is torn in half. Make it whole, show it to Conductor Bram, and catch the last train before midnight.</p>
+        <button id="closeHelpBtn">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="uibar">
+    <div class="dialogue" id="dialogueBox" role="status" aria-live="polite">
+      <img class="portrait" id="portrait" src="./assets/portrait-bram.jpg" alt="Portrait of Conductor Bram">
+      <div class="dlg-main">
+        <div class="speaker" id="speaker">Bram &mdash; Conductor</div>
+        <div class="dlg-text" id="dlgText"></div>
+        <div class="dlg-hint">click dialogue to finish the line &middot; keys 1&ndash;3 select an item &middot; Esc puts it away</div>
+      </div>
+    </div>
+    <div class="inventory" id="inventory">
+      <div class="inv-title">Inventory</div>
+      <div class="slots" id="slots"></div>
+    </div>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
