@@ -43,7 +43,7 @@ html, body {
 .title::before { content: "\1F682  "; }
 .objective {
   flex: 1;
-  font-size: 14px;
+  font-size: 16px;
   font-style: italic;
   color: #c9d4e6;
   white-space: nowrap;
@@ -85,16 +85,16 @@ html, body {
 /* departure board plaque under the painted board */
 .board {
   position: absolute;
-  left: 44%;
+  left: 42%;
   top: 41%;
-  width: 26%;
+  width: 30%;
   text-align: center;
   background: rgba(8, 10, 14, 0.82);
   border: 1px solid #8a6d2f;
   border-radius: 4px;
   padding: 4px 8px;
   font-family: ui-monospace, 'Courier New', monospace;
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 1px;
   color: #ffd98a;
   text-shadow: 0 0 8px rgba(255, 200, 90, 0.7);
@@ -330,6 +330,18 @@ html, body {
   padding: 0 4px;
 }
 .slot.empty { cursor: default; opacity: 0.45; }
+
+/* selected-item line under the slots: names what you hold and what to do with it */
+.sel-line {
+  margin-top: 6px;
+  min-height: 14px;
+  font-size: 11px;
+  font-style: italic;
+  color: #c9d4e6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 #status {
   position: absolute;
